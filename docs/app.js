@@ -61,10 +61,10 @@ async function start(){
  const recovery=params.get('type')==='recovery'&&params.has('access_token')&&params.has('refresh_token')
  db=supabase.createClient(PUBLIC.url,PUBLIC.key,{auth:{storageKey:'casa-nostra'}})
  const {data:{session}}=await db.auth.getSession()
- if(params.has('error')||(recovery&&!session))return login('L’enllaç ha caducat o ja s’ha utilitzat.')
+ if(params.has('error')||(recovery&&session?.access_token!==params.get('access_token')))return login('L’enllaç ha caducat o ja s’ha utilitzat.')
  if(!session)return login()
  if(recovery)sessionStorage.setItem('renova',session.user.id)
- if(sessionStorage.getItem('renova')===session.user.id)return renew()
+ if(sessionStorage.getItem('renova')===session.user.id)return renew(session.user)
  uid=session.user.id
  db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')location.reload()})
  const {data}=await db.from('membres').select()
@@ -103,8 +103,29 @@ function controls(){
 }
 start().catch(()=>toast('Comprova la connexió i torna a obrir l’app.'))
 
-function renew(){
- $('#m').innerHTML='<h1>Contrasenya nova</h1><form class="box"><input type="password" placeholder="Contrasenya nova (mínim 10 caràcters)" minlength="10" autocomplete="new-password" required><input type="password" placeholder="Repeteix la contrasenya" autocomplete="new-password" required><button class="p">Desa la contrasenya</button><small role="alert"></small></form>'
+function makePassword(){
+ const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789-_!@#$%'
+ let password
+ do{
+ password=Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>alphabet[x&63]).join('')
+ }while(!/[A-Z]/.test(password)||!/[a-z]/.test(password)||!/[0-9]/.test(password)||!/[!@#$%_-]/.test(password))
+ return password
+}
+function renew(user){
+ $('#m').innerHTML='<h1>Casa nostra</h1><p>Contrasenya nova només per a Casa nostra</p><p id="account"></p><button id="generate">Genera una contrasenya</button><form class="box"><input type="password" placeholder="Contrasenya nova (mínim 10 caràcters)" minlength="10" autocomplete="new-password" required><input type="password" placeholder="Repeteix la contrasenya" autocomplete="new-password" required><button class="p">Desa la contrasenya</button><small role="alert"></small></form><button id="reveal">Mostra la contrasenya</button><p>Guarda-la al gestor de contrasenyes del mòbil abans de desar-la.</p>'
+ $('#account').textContent=user.email
+ const inputs=Array.from($('form').querySelectorAll('input'))
+ const show=visible=>{
+  inputs.forEach(i=>i.type=visible?'text':'password')
+  $('#reveal').textContent=visible?'Amaga la contrasenya':'Mostra la contrasenya'
+ }
+ $('#generate').onclick=()=>{
+  show(false)
+  const password=makePassword()
+  inputs.forEach(i=>i.value=password)
+  $('form small').textContent='Contrasenya generada al mòbil. Encara no s’ha desat.'
+ }
+ $('#reveal').onclick=()=>show(inputs[0].type==='password')
  $('form').onsubmit=async e=>{
   e.preventDefault()
   const [a,b,btn]=e.target.elements
@@ -112,6 +133,8 @@ function renew(){
   if(a.value!==b.value){msg.textContent='Les contrasenyes no coincideixen.';return}
   btn.disabled=true
   try{
+   const current=await db.auth.getUser()
+   if(current.data.user?.id!==user.id){msg.textContent="La sessió ha canviat. Demana un altre enllaç.";return}
    const {error}=await db.auth.updateUser({password:a.value})
    if(error){msg.textContent='No s’ha pogut desar. Prova una altra contrasenya o demana un enllaç nou.';return}
    sessionStorage.removeItem('renova')
