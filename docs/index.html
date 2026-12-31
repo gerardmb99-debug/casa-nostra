@@ -1,0 +1,140 @@
+<!doctype html><html lang="ca"><meta charset="utf-8"><title>Casa nostra</title>
+<link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./180.png"><meta name="theme-color" content="#6d7a47">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#33362b;--mut:#74735f;--line:#e2d9c6;--olive:#59643a;--on:#fffdf8;--sage:#dde3d0;--terra:#a8532f;box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1f211a;--card:#2a2d23;--ink:#eee9da;--mut:#aaa894;--line:#41442f;--olive:#b5c28c;--on:#1f211a;--sage:#3a412c;--terra:#e2936d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1f211a;--card:#2a2d23;--ink:#eee9da;--mut:#aaa894;--line:#41442f;--olive:#b5c28c;--on:#1f211a;--sage:#3a412c;--terra:#e2936d;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,sans-serif}
+main{max-width:640px;margin:auto;padding:16px 16px 140px}
+h1,h2{font-family:'Young Serif',Georgia,serif;font-weight:400;margin:8px 0}h2{font-size:1.15rem;margin-top:24px}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+button{cursor:pointer}.p{background:var(--olive);color:var(--on);border-color:var(--olive)}
+.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row>div{flex:1;min-width:0}small{color:var(--mut);display:block}.late small{color:var(--terra)}
+.chk{width:34px;height:34px;border-radius:50%;border:2px solid var(--olive);padding:0;flex:none}
+.box{background:var(--sage);border-radius:18px;padding:16px;margin:12px 0}
+progress{width:100%;accent-color:var(--olive)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav a{flex:1;text-align:center;padding:8px 0;color:var(--mut);text-decoration:none;border-radius:10px;font-size:.85rem}nav a.on{background:var(--sage);color:var(--ink)}
+#add{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;font-size:28px}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;width:min(90vw,380px)}
+dialog input,dialog select{width:100%;box-sizing:border-box;margin:4px 0}
+#toast{position:fixed;left:16px;right:88px;bottom:calc(76px + env(safe-area-inset-bottom,0px));display:none}
+.plan{display:grid;grid-template-columns:repeat(6,1fr);grid-template-areas:"a a a a b b" "c c d d d d" "e e e e f f" "g g g g h h" "i i i j j j";gap:5px;padding:5px;background:var(--olive);border-radius:22px;box-shadow:0 14px 30px -18px #000a}
+.a{grid-area:a}.b{grid-area:b}.c{grid-area:c}.d{grid-area:d}.e{grid-area:e}.f{grid-area:f}.g{grid-area:g;min-height:130px!important}.h{grid-area:h}.i{grid-area:i}.j{grid-area:j}
+.room{position:relative;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:4px;padding:8px 4px;font-weight:600;font-size:.85rem}
+.plan .room:first-child{border-top-left-radius:17px}.e{min-height:66px}
+.wood{background:repeating-linear-gradient(90deg,transparent 0 23px,#a0793c22 23px 24px),var(--card)}
+.tile{background:conic-gradient(#7d8b6a26 25%,#0000 0 50%,#7d8b6a26 0 75%,#0000 0) 0 0/22px 22px,var(--card)}
+.out{background:radial-gradient(#a8532f33 1.5px,#0000 2px) 0 0/12px 12px,var(--sage)}
+.room svg{width:34px;height:34px;fill:none;stroke:var(--olive);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.room b{position:absolute;top:6px;right:6px;min-width:22px;line-height:22px;border-radius:11px;background:var(--terra);color:var(--on);font-size:.75rem}
+.room.sel{box-shadow:inset 0 0 0 3px var(--terra)}
+.extra{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.extra .room{background:var(--sage);border-radius:16px}
+h1{font-size:2rem}button{border-radius:999px}.row{background:var(--card);border:0;border-radius:16px;padding:12px;margin:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+a{color:var(--terra)}.roof{height:84px;margin:0 -8px;background:repeating-linear-gradient(#0000 0 13px,#0002 13px 15px),#bd6b47;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.plan{gap:6px;padding:6px;background:#8a6a47;border-radius:0 0 10px 10px}
+.plan .room{justify-content:flex-end;min-height:0;padding:6px 0 0;color:#33362b;border-radius:2px!important;overflow:hidden;background:#f1e6d2;border-bottom:6px solid #b98d5a}
+.plan .room.b,.plan .room.f{background:#dce7e3}.plan .room.a,.plan .room.g{background:#eedbce}.plan .room.d,.plan .room.h{background:#e3e7d3}.plan .room.i,.plan .room.j{background:#d5e6ea}
+.plan .art{width:100%;height:auto;max-height:110px;stroke:none;fill:initial}.plan .room span{order:-1}
+#toast{flex-wrap:wrap;gap:6px;align-items:center;background:var(--card);border:2px solid var(--terra);border-radius:18px;padding:10px;z-index:2}#toast button{font-size:.85rem;padding:5px 9px}
+.roofw{position:relative}.roofw i{position:absolute;font-style:normal;font-size:1.6rem;left:50%;top:40px;transform:translateX(-50%);background:#fffdf8;border-radius:50%;width:42px;line-height:42px;text-align:center}
+.roofw:before{content:'';position:absolute;right:16%;top:12px;width:22px;height:44px;background:#8a6a47;border-radius:4px}.roofw:after{content:'☁️ ☁️';position:absolute;left:0;top:2px;letter-spacing:30px}
+.plan .room{box-shadow:inset 0 10px 0 -4px #fff9}.garden{text-align:center;font-size:1.4rem;letter-spacing:8px;border-top:8px solid #a9b891;margin:0 -4px}
+</style>
+<main id="m">Carregant la casa…</main>
+<button id="add" class="p" aria-label="Afegir">+</button>
+<div id="toast"></div>
+<nav id="nav"></nav>
+<dialog id="dlg"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script><script src="config.js"></script><script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>iso(new Date),plus=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+const NAME={B:'Tots dos'},DAYS=['diumenge','dilluns','dimarts','dimecres','dijous','divendres','dissabte'];
+const CAT={"Ordre i neteja": 1, "Cuina": 1, "Lavabos": 1, "Dormitoris i roba": 1, "Residus": 1, "Manteniment": 1, "Sala": 1, "Entrada": 1, "Habitació petita": 1, "Habitació gran": 1, "Lavabo suite": 1, "Pati interior": 1, "Balcó": 1};const base={tasks:{},items:{},config:{}};
+let saved={tasks:{},items:{},config:{}},db=null,ready=0,me=null,filter='tot',undoT;
+const all=c=>Object.entries({...base[c],...saved[c]}).filter(([,v])=>!v.del).map(([id,v])=>({...v,id}));
+const cfg=()=>saved.config.main||{budget:50};
+const due=t=>cfg().back&&t.due<cfg().back&&t.room!=='Residus'?cfg().back:t.due;
+const ZONE={'Matrimoni':'M3 18V7m0 7h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4','Lavabo suite':'M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0','Habitació petita':'M4 10h16M6 10v9M18 10v9M9 10V6h6v4','Habitació gran':'M4 19V5h16v14M4 14h16M7 14v-3h4v3M13 14v-3h4v3','Lavabo passadís':'M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11','Passadís':'M6 21V3h12v18M3 21h18M14 12h1','Sala':'M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M2 11h4v3h12v-3h4v7H2z','Cuina':'M4 10h16v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3zM2 10h20M9 6V3m6 3V3','Balcó':'M3 11h18M5 11v9m5-9v9m4-9v9m5-9v9M3 20h18','Pati interior':'M12 21v-9m0 0C7 12 5 9 5 5c5 0 7 3 7 7m0 0c0-4 2-7 7-7 0 4-2 7-7 7','Roba':'M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0','Tota la casa':'M3 11 12 3l9 8v10H3z','Residus':'M5 7h14l-1 14H6zM3 7h18M9 7V4h6v3'};
+const icon=z=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ZONE[z]}"/></svg>`;
+const C={w:'#b98d5a',o:'#6d7a47',s:'#a9b891',t:'#bd6b47',c:'#fffdf8',i:'#4a4d3c',b:'#bcd3d6'};
+const R=(x,y,w,h,f,r=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${C[f]}"/>`,O=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${C[f]}"/>`;
+const plant=x=>O(x,38,8,'o')+O(x-5,44,6,'s')+O(x+5,44,6,'s')+R(x-6,48,12,12,'t');
+const win=x=>R(x,6,24,22,'c')+R(x+3,9,18,16,'b',0)+R(x+11,9,2,16,'c',0);
+const bath=R(8,36,52,18,'c',9)+R(12,54,5,6,'w')+R(51,54,5,6,'w')+R(10,14,3,22,'i')+R(10,14,12,3,'i')+O(78,20,11,'b')+R(66,36,24,8,'c')+R(74,44,8,16,'c');
+const ART={'Matrimoni':R(14,22,72,30,'w',6)+R(20,30,26,12,'c',5)+R(54,30,26,12,'c',5)+R(12,40,76,14,'t',4)+R(16,54,5,6,'i')+R(79,54,5,6,'i')+R(2,44,9,16,'w')+O(6,38,5,'c'),
+'Lavabo suite':bath,'Lavabo passadís':bath,
+'Habitació petita':win(8)+R(48,36,28,24,'w')+R(52,26,20,10,'s')+plant(90),
+'Habitació gran':win(68)+R(8,30,54,24,'w',5)+R(14,36,20,10,'c',4)+R(8,44,58,12,'s',3)+R(11,56,5,4,'i')+R(56,56,5,4,'i'),
+'Passadís':R(38,12,28,48,'w')+O(60,37,2,'c')+R(8,20,20,3,'i')+R(11,23,6,18,'t')+R(20,23,6,14,'o')+plant(84),
+'Sala':win(38)+R(8,34,56,18,'o',8)+R(4,42,64,13,'s',5)+R(10,55,5,5,'i')+R(57,55,5,5,'i')+R(82,18,2,42,'i')+R(75,14,16,10,'t',5),
+'Cuina':R(4,4,44,16,'s')+R(4,36,92,24,'w')+R(2,32,96,5,'i')+R(26,36,2,24,'c')+R(14,22,16,10,'t')+R(72,6,22,54,'c')+R(75,14,2,12,'i'),
+'Balcó':plant(16)+plant(80)+R(2,34,96,4,'i')+[8,24,40,56,72,88].map(x=>R(x,36,3,24,'i',0)).join(''),
+'Pati interior':win(10)+R(46,14,48,2,'i')+R(52,16,12,18,'t')+R(70,16,16,12,'c')+plant(20)};
+const OLD={Entrada:'Passadís',Estudi:'Habitació petita',Convidats:'Habitació gran',Lavabos:'Lavabo passadís'};
+const zone=t=>ZONE[t.room]?t.room:OLD[t.room]||(/rentadora|guardar|Planxar/.test(t.n)?'Roba':t.room==='Dormitoris i roba'||/llit|habitacions/.test(t.n)?'Matrimoni':/catifes|cortines|vidres/.test(t.n)?'Sala':'Tota la casa');
+let open='';
+function house(T){const n=today(),cell=(z,g)=>{const c=T.filter(t=>zone(t)===z&&due(t)<=n).length,w=(z==='Balcó'||z==='Pati interior')&&n<'2027-04-01';return`<button class="room ${g} ${open===z?'sel':''}" data-zone="${z}">${c?`<b>${c}</b>`:''}${ART[z]?`<svg class="art" viewBox="0 0 100 60" aria-hidden="true">${ART[z]}</svg>`:icon(z)}<span>${z}</span>${w?'<small>Quan faci bo</small>':''}</button>`};
+ let h=`<div class="roofw"><div class="roof"></div><i>💛</i></div><div class="plan">${cell('Matrimoni','wood a')}${cell('Lavabo suite','tile b')}${cell('Habitació petita','wood c')}${cell('Habitació gran','wood d')}${cell('Passadís','wood e')}${cell('Lavabo passadís','tile f')}${cell('Sala','wood g')}${cell('Cuina','tile h')}${cell('Balcó','out i')}${cell('Pati interior','out j')}</div><div class="garden">🌷🌿🪴🐞🌼🌿🌷</div><div class="extra">${['Roba','Tota la casa','Residus'].map(z=>cell(z,'')).join('')}</div>`;
+ if(!open){const mine=T.filter(t=>due(t)<=n);return h+`<h2>Per fer avui (${mine.length})</h2>${cfg().vac?'<small>Mode vacances: gaudiu dels dies fora.</small>':list(mine.slice(0,5),trow,'Res pendent. A descansar!')}${mine.length>5?'<p><a href="#inici">Veure-les totes</a></p>':''}`}
+ const L=T.filter(t=>zone(t)===open);
+ return h+`<div id="zp"><button data-zone="">Tanca</button><h2>${open}</h2>${list(L.filter(t=>due(t)<=n),trow,'Tot fet aquí.')}<h2>Més endavant</h2>${list(L.filter(t=>due(t)>n),trow,'Res més.')}</div>`}
+function toast(txt,fn){const b=$('#toast');b.textContent=txt;b.style.display='flex';b.onclick=()=>{b.style.display='none';fn&&fn()};clearTimeout(undoT);undoT=setTimeout(()=>b.style.display='none',6000)}
+
+function change(c,id,patch,msg){const prev=saved[c][id],cur={...base[c][id],...prev};put(c,id,{...cur,...patch});if(msg)toast(msg+' · Desfés',()=>put(c,id,prev?{...prev}:base[c][id]?{...base[c][id]}:{...cur,del:true}))}
+function done(id){const t=all('tasks').find(x=>x.id===id),n=today();let next=plus(n,t.days||1);
+ if(t.wd>=0){next=plus(n,1);while(new Date(next+'T12:00').getDay()!=t.wd)next=plus(next,1)}
+ const prev=saved.tasks[id],{id:_,...cur}=t,log=by=>put('tasks',id,{...cur,due:next,last:n,by,del:!t.days&&t.wd<0,log:[...(t.log||[]),{d:n,by,m:t.mins,n:t.n}].slice(-20)});
+ log(me);const b=$('#toast'),other=me==='M'?'G':'M';b.style.display='flex';
+ b.innerHTML=`<span>💛 Feta per tu</span>${[[other,'Ha sigut '+NAME[other]],['B','Tots dos'],['','Sense nom'],['undo','Desfés']].map(([k,l])=>`<button data-by="${k}">${l}</button>`).join('')}`;
+ b.onclick=e=>{const k=e.target.dataset?.by;if(k===undefined)return;b.style.display='none';k==='undo'?put('tasks',id,prev?{...prev}:base.tasks[id]?{...base.tasks[id]}:cur):log(k)};
+ clearTimeout(undoT);undoT=setTimeout(()=>b.style.display='none',8000)}
+const fmt=d=>new Date(d+'T12:00').toLocaleDateString('ca',{weekday:'short',day:'numeric',month:'short'});
+const trow=t=>`<div class="row ${due(t)<today()?'late':''}"><button class="chk" data-done="${t.id}" aria-label="Marcar com a feta"></button><div data-edit="tasks/${t.id}">${esc(t.n)}<small>${esc(t.mins)} min · ${fmt(due(t))}${t.last?` · última: ${fmt(t.last)}${t.by?', '+NAME[t.by]:''}`:''}</small></div><button data-post="${t.id}">Demà</button></div>`;
+const irow=x=>`<div class="row">${x.k!=='p'?`<button class="chk" data-buy="${x.id}" aria-label="Fet">${x.done?'✓':''}</button>`:''}<div data-edit="items/${x.id}">${esc(x.n)}<small>${esc([x.k==='p'?x.st:'',x.shop,x.price?x.price+' €':'',x.date?fmt(x.date):''].filter(Boolean).join(' · '))}</small></div></div>`;
+const list=(a,f,empty)=>a.length?a.map(f).join(''):`<small>${empty}</small>`;
+function render(){if(!ready)return;
+ const v=location.hash.slice(1)||'casa',T=all('tasks').sort((a,b)=>due(a).localeCompare(due(b))),I=all('items'),n=today(),mon=plus(n,-((new Date().getDay()+6)%7));
+ $('#nav').innerHTML=['casa:Casa','inici:Avui','tasques:Tasques','compra:Compra','calendari:Calendari'].map(x=>{const[k,l]=x.split(':');return`<a href="#${k}" class="${k===v?'on':''}">${l}</a>`}).join('');
+ const logs=T.concat(Object.values(saved.tasks).filter(t=>t.del)).flatMap(t=>t.log||[]).filter(l=>l.d>=mon),min=p=>logs.filter(l=>l.by===p).reduce((s,l)=>s+l.m,0);
+ const now=T.filter(t=>due(t)<=n),dn=logs.filter(l=>l.d===n).length,wk=T.filter(t=>due(t)<=plus(mon,6)).length;
+ const shop=I.filter(x=>x.k==='c'),g=I.filter(x=>x.k==='g'&&!x.done).sort((a,b)=>(a.date||'9').localeCompare(b.date||'9'));
+ const bar=(a,b)=>`<progress max="${a+b||1}" value="${a}"></progress>`;
+ let h='';
+ if(v==='inici')h=`<h1>${new Date().getHours()<14?'Bon dia':'Hola'}, ${NAME[me]}</h1><small>${fmt(n)}${cfg().vac?' · Mode vacances':''}</small>
+ <div class="box">Avui: ${dn} fetes, ${now.length} pendents${bar(dn,now.length)}Setmana: ${logs.length} fetes, ${wk} pendents${bar(logs.length,wk)}<small>Aquesta setmana: ${NAME.M} ${min('M')+min('B')/2} min, ${NAME.G} ${min('G')+min('B')/2} min</small></div>`+(cfg().vac?'<p>Gaudiu dels dies fora. Les tasques estan en pausa.</p>':
+ `<h2>Per fer</h2>${list(now,trow,'Tot fet!')}<h2>Fetes avui</h2>${list(logs.filter(l=>l.d===n),l=>`<div class="row">💛 ${esc(l.n||'Tasca')}${l.by?' · '+NAME[l.by]:''}</div>`,'Encara cap.')}`)+`<h2>Compra: ${shop.filter(x=>!x.done).length} productes</h2><h2>Gestions</h2>${list(g.slice(0,4),irow,'Cap gestió pendent.')}`;
+ if(v==='tasques')h=`<h1>Tasques</h1><select id="f">${['tot',...Object.keys(CAT)].map(r=>`<option ${r===filter?'selected':''}>${r}</option>`).join('')}</select>${list(T.filter(t=>filter==='tot'||t.room===filter),trow,'Cap tasca.')}`;
+ if(v==='compra'){const est=shop.filter(x=>!x.done).reduce((s,x)=>s+(+x.price||0),0);h=`<h1>Supermercat</h1><div class="box">Cistella estimada: ${est.toFixed(2)} € de ${esc(cfg().budget)} €${bar(Math.min(est,cfg().budget),Math.max(cfg().budget-est,0))}<button data-budget>Canvia el pressupost</button></div>${list(shop.sort((a,b)=>!!a.done-!!b.done||(a.cat||'').localeCompare(b.cat||'')),irow,'Afegiu el primer producte amb el botó +.')}<small>Toqueu un producte comprat per recuperar-lo un altre dia.</small><h2>Per al pis</h2>${list(I.filter(x=>x.k==='p'),irow,'Res pendent.')}`}
+ if(v==='calendari'){const ev=[...T.map(t=>[due(t)<n?n:due(t),t.n]),...g.filter(x=>x.date).map(x=>[x.date,x.n])];h='<h1>Pròxims 14 dies</h1>'+Array.from({length:14},(_,k)=>plus(n,k)).map(d=>`<h2>${fmt(d)}</h2>${list(ev.filter(e=>e[0]===d),e=>`<div class="row">${esc(e[1])}</div>`,'Dia lliure.')}`).join('')}
+ if(v==='casa')h=`<h1>Casa nostra</h1>${house(T)}<p></p><button data-vac>${cfg().vac?'Ja hem tornat':'Marxem de vacances'}</button><h2>Gestions</h2>${list(g,irow,'Apunteu-ne una amb el botó +.')}<h2>Perfil</h2><p>${NAME[me]}</p><button id="push">Activa els avisos</button> <button id="export">Exporta les dades</button> <button id="exit">Tanca la sessió</button>`;
+ $('#m').innerHTML=h; controls()}
+const opt=(o,s)=>o.map(([k,l])=>`<option value="${k}" ${k==s?'selected':''}>${l}</option>`).join('');
+function sheet(c,id){const x=id?all(c).find(a=>a.id===id):{};let type=id?(c==='tasks'?'t':x.k):'c';
+ const draw=()=>{const F=(k,p,t='text')=>`<input id="x_${k}" type="${t}" placeholder="${p}" aria-label="${p}" value="${esc(x[k])}">`,S=(k,o,d)=>`<select id="x_${k}">${opt(o,x[k]??d)}</select>`,W=Object.entries(NAME);
+  $('#dlg').innerHTML=`<h2>${id?'Edita':'Afegeix'}</h2>${id?'':`<select id="type">${opt([['c','Producte'],['t','Tasca'],['g','Gestió o recordatori'],['p','Compra per al pis']],type)}</select>`}${F('n','Nom')}`+
+  (type==='t'?S('room',Object.keys(CAT).map(r=>[r,r]))+'<small>Cada quants dies (0 = només una vegada)</small>'+F('days','Dies','number')+S('wd',[[-1,'Sense dia fix'],...DAYS.map((d,k)=>[k,'Cada '+d])],-1)+F('mins','Minuts','number')+F('due','Propera data','date'):
+   type==='c'?S('cat','Fruita i verdura,Carn i peix,Làctics i ous,Pa i cereals,Rebost,Congelats,Begudes,Neteja,Higiene,Altres'.split(',').map(a=>[a,a]))+S('shop',['Bonpreu','Plusfresc','BonÀrea'].map(a=>[a,a]))+F('price','Preu total estimat €','number'):
+   type==='g'?F('date','Data límit','date'):S('st','Pendent,Buscant opcions,Comparant,Escollit,Esperant oferta,Encarregat,Comprat,Rebut,Instal·lat,Descartat'.split(',').map(a=>[a,a]))+F('price','Pressupost màxim €','number'))+
+  `<p><button class="p" id="ok">Desa</button> <button id="no">Tanca</button> ${id?'<button id="rm">Elimina</button>':''}</p>`;
+  const ty=$('#type');if(ty)ty.onchange=()=>{type=ty.value;x.n=$('#x_n').value;draw()};
+  const C=type==='t'?'tasks':'items',key=id||'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+  $('#no').onclick=()=>$('#dlg').close();
+  if(id)$('#rm').onclick=()=>{change(C,key,{del:true},'Eliminat');$('#dlg').close()};
+  $('#ok').onclick=()=>{const o=type==='t'?{}:{k:type};$('#dlg').querySelectorAll('[id^=x_]').forEach(e=>o[e.id.slice(2)]=e.value);if(!o.n.trim())return $('#x_n').focus();
+   if(type==='t'){o.days=+o.days||0;o.wd=+o.wd;o.mins=+o.mins||10;o.due=o.due||today();if(o.wd>=0)while(new Date(o.due+'T12:00').getDay()!=o.wd)o.due=plus(o.due,1)}
+   change(C,key,o);$('#dlg').close()}};
+ draw();$('#dlg').showModal()}
+document.onclick=e=>{const b=e.target.closest('[data-done],[data-post],[data-buy],[data-edit],[data-vac],[data-budget],[data-zone],#add');if(!b||!ready)return;const d=b.dataset;
+ if(b.id==='add')sheet('items');else if(d.done)done(d.done);else if(d.post)change('tasks',d.post,{due:plus(today(),1)},'Ajornada a demà');
+ else if(d.buy){const x=all('items').find(a=>a.id===d.buy);change('items',d.buy,{done:!x.done},'Actualitzat')}
+ else if(d.edit)sheet(...d.edit.split('/'));
+ else if('zone' in d){open=d.zone;render();$('#zp')?.scrollIntoView({behavior:'smooth'})}
+ else if('vac'in d)put('config','main',{...cfg(),vac:!cfg().vac,back:cfg().vac?today():''});
+ else if('budget'in d){const o=[30,40,50,60,70,80,100],k=o.indexOf(+cfg().budget);put('config','main',{...cfg(),budget:o[(k+1)%o.length]})}};
+document.onchange=e=>{if(e.target.id==='f'){filter=e.target.value;render()}};
+</script><script src="app.js"></script></html>
