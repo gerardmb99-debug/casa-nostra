@@ -34,9 +34,13 @@ function put(grup,id,val){
 }
 async function start(){
  if(!PUBLIC.url||!window.supabase){$('#m').textContent='Casa nostra · Connexió pendent';return}
+ const recovery=new URLSearchParams(location.hash.slice(1)).get('type')==='recovery'
  db=supabase.createClient(PUBLIC.url,PUBLIC.key,{auth:{storageKey:'casa-nostra'}})
  const {data:{session}}=await db.auth.getSession()
+ if(recovery&&!session)return login('L’enllaç ha caducat o ja s’ha utilitzat.')
  if(!session)return login()
+ if(recovery)sessionStorage.setItem('renova',session.user.id)
+ if(sessionStorage.getItem('renova')===session.user.id)return renew()
  uid=session.user.id
  db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')location.reload()})
  const {data}=await db.from('membres').select()
@@ -74,3 +78,23 @@ function controls(){
  }
 }
 start().catch(()=>toast('Comprova la connexió i torna a obrir l’app.'))
+
+function renew(){
+ $('#m').innerHTML='<h1>Contrasenya nova</h1><form class="box"><input type="password" placeholder="Contrasenya nova (mínim 10 caràcters)" minlength="10" autocomplete="new-password" required><input type="password" placeholder="Repeteix la contrasenya" autocomplete="new-password" required><button class="p">Desa la contrasenya</button><small role="alert"></small></form>'
+ $('form').onsubmit=async e=>{
+  e.preventDefault()
+  const [a,b,btn]=e.target.elements
+  const msg=e.target.querySelector('small')
+  if(a.value!==b.value){msg.textContent='Les contrasenyes no coincideixen.';return}
+  btn.disabled=true
+  try{
+   const {error}=await db.auth.updateUser({password:a.value})
+   if(error){msg.textContent='No s’ha pogut desar. Prova una altra contrasenya o demana un enllaç nou.';return}
+   sessionStorage.removeItem('renova')
+   $('#m').textContent='Contrasenya desada. Ja pots entrar des de la icona de Casa nostra.'
+   await db.auth.signOut({scope:'global'})
+   login('Contrasenya desada. Ja pots entrar des de la icona de Casa nostra.')
+  }catch{msg.textContent='Comprova la connexió i torna-ho a provar.'}
+  finally{btn.disabled=false}
+ }
+}
