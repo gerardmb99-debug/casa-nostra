@@ -50,7 +50,7 @@ a{color:var(--terra)}.roof{height:84px;margin:0 -8px;background:repeating-linear
 <div id="toast"></div>
 <nav id="nav"></nav>
 <dialog id="dlg"></dialog>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script><script src="config.js"></script><script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script><script src="config.js?v=2"></script><script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>iso(new Date),plus=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
 const NAME={B:'Tots dos'},DAYS=['diumenge','dilluns','dimarts','dimecres','dijous','divendres','dissabte'];
