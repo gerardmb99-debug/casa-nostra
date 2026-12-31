@@ -1,1 +1,1 @@
-const PUBLIC={url:"",key:"",vapid:""};
+const PUBLIC={url:"https://wanogvoprpmshlejdduw.supabase.co",key:"sb_publishable_SOls_t5ahmm58FlNMSHDSw_Mw1x0qHt",vapid:"BJrrgSmCZp-yfQWiBjque-T7ybkCzDKPb0Z6xjSY8jzrzZqxYX7suBSbY7gaDtQf_hQfuPVJR6wiyhUl3euFU8I"};
