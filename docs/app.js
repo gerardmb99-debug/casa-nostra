@@ -4,13 +4,36 @@ $('#add').style.display='none'
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')
 function login(msg=''){
  ready=0
- $('#m').innerHTML='<h1>Casa nostra</h1><form class="box"><input type="email" placeholder="Correu electrònic" autocomplete="username" required><input type="password" placeholder="Contrasenya" autocomplete="current-password" required><button class="p">Entra</button><small>'+msg+'</small></form>'
+ $('#m').innerHTML='<h1>Casa nostra</h1><form class="box"><input type="email" placeholder="Correu electrònic" autocomplete="username" required><input type="password" placeholder="Contrasenya" autocomplete="current-password" required><button class="p">Entra</button><small>'+msg+'</small></form><button type="button" id="forgot">He oblidat la contrasenya</button>'
+ $('#forgot').onclick=()=>requestRecovery($('form').elements[0].value)
  $('form').onsubmit=async e=>{
   e.preventDefault()
   const [a,b]=e.target.elements
   const {error}=await db.auth.signInWithPassword({email:a.value.trim(),password:b.value})
   if(error)login('No s’ha pogut iniciar la sessió.')
   else location.reload()
+ }
+}
+function requestRecovery(email){
+ $('#m').innerHTML='<h1>Recupera l’accés</h1><form class="box"><p>T’enviarem un enllaç per triar una contrasenya nova.</p><input type="email" placeholder="Correu electrònic" autocomplete="email" required><button class="p">Envia’m l’enllaç</button><small role="status"></small></form><button id="backLogin">Torna a l’entrada</button>'
+ const form=$('form'),[address,send]=form.elements
+ address.value=email
+ $('#backLogin').onclick=()=>login()
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  if(send.disabled)return
+  send.disabled=true
+  const msg=form.querySelector('small')
+  msg.textContent='Enviant…'
+  try{
+   const {error}=await db.auth.resetPasswordForEmail(address.value.trim(),{redirectTo:new URL('./',location.href).href})
+   if(error)throw error
+   msg.textContent='Si el compte està autoritzat, rebràs un correu. Obre l’enllaç al navegador del mòbil. Revisa també el correu brossa.'
+   send.textContent='Sol·licitud enviada'
+  }catch(err){
+   msg.textContent=err.status===429?'Massa intents. Torna-ho a provar més tard.':'No s’ha pogut demanar l’enllaç. Torna-ho a provar més tard.'
+   send.disabled=false
+  }
  }
 }
 async function load(){
@@ -34,10 +57,11 @@ function put(grup,id,val){
 }
 async function start(){
  if(!PUBLIC.url||!window.supabase){$('#m').textContent='Casa nostra · Connexió pendent';return}
- const recovery=new URLSearchParams(location.hash.slice(1)).get('type')==='recovery'
+ const params=new URLSearchParams(location.hash.slice(1))
+ const recovery=params.get('type')==='recovery'&&params.has('access_token')&&params.has('refresh_token')
  db=supabase.createClient(PUBLIC.url,PUBLIC.key,{auth:{storageKey:'casa-nostra'}})
  const {data:{session}}=await db.auth.getSession()
- if(recovery&&!session)return login('L’enllaç ha caducat o ja s’ha utilitzat.')
+ if(params.has('error')||(recovery&&!session))return login('L’enllaç ha caducat o ja s’ha utilitzat.')
  if(!session)return login()
  if(recovery)sessionStorage.setItem('renova',session.user.id)
  if(sessionStorage.getItem('renova')===session.user.id)return renew()
